@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/base-unit-orders",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The orders a civ-clone unit is given in any of the games (move, attack, take a city, pillage, fortify, board a ship and so on), for each set of rules to list, add to and change.",
   "main": "index.js",
   "files": [
@@ -46,6 +46,7 @@
     "@civ-clone/base-unit-action-sleep": "^0.1.7",
     "@civ-clone/base-unit-action-unload": "^0.1.2",
     "@civ-clone/base-unit-seen": "^0.1.1",
+    "@civ-clone/base-unit-trait-attack-ends-turn": "^0.1.0",
     "@civ-clone/base-unit-trait-ignores-zone-of-control": "^0.1.0",
     "@civ-clone/base-unit-trait-non-combatant": "^0.1.0",
     "@civ-clone/base-zone-of-control": "^0.1.0",

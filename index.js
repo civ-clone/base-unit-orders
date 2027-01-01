@@ -1,6 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.restow = exports.isLandUnitAtSea = exports.unitOrders = exports.alsoIf = exports.ordersView = void 0;
+exports.restow = exports.isLandUnitAtSea = exports.unitOrders = exports.alsoIf = exports.ordersView = exports.movedRules = exports.hasEnemy = void 0;
+var movedRules_1 = require("./movedRules");
+Object.defineProperty(exports, "hasEnemy", { enumerable: true, get: function () { return movedRules_1.hasEnemy; } });
+Object.defineProperty(exports, "movedRules", { enumerable: true, get: function () { return movedRules_1.movedRules; } });
 var ordersView_1 = require("./ordersView");
 Object.defineProperty(exports, "ordersView", { enumerable: true, get: function () { return ordersView_1.ordersView; } });
 var unitOrders_1 = require("./unitOrders");

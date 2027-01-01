@@ -32,6 +32,7 @@ game.rules.register(
   `pillageable`.
 - `ordersView` has each order worked out from the units its player knows of, so that none gives away one that's hidden
   (`base-unit-seen`). Without it they go by every unit.
+- `movedRules` is what follows from a move: who's aboard goes along, who's waiting is picked up, a treaty is broken.
 - `isLandUnitAtSea` and `restow` are for units aboard a ship.
 
 The order of a set's list matters: a computer player takes the first it's offered.

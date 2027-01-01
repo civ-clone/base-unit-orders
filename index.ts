@@ -1,3 +1,4 @@
+export { MovedOptions, hasEnemy, movedRules } from './movedRules';
 export { OrdersView, ordersView } from './ordersView';
 export {
   OrderCriteria,
