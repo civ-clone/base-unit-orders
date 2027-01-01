@@ -54,7 +54,6 @@ import { Land } from '@civ-clone/core-terrain/Types';
 import LandAircraft from '@civ-clone/base-unit-action-land-aircraft/LandAircraft';
 import MayEnterLand from '@civ-clone/base-diplomacy/Rules/MayEnterLand';
 import NonCombatant from '@civ-clone/base-unit-trait-non-combatant/NonCombatant';
-import { Peace } from '@civ-clone/library-diplomacy/Declarations';
 import Player from '@civ-clone/core-player/Player';
 import RoutePlanner from '@civ-clone/base-unit-action-rules/lib/RoutePlanner';
 import Stowed from '@civ-clone/base-unit-action-embark/Busy/Stowed';
@@ -84,15 +83,24 @@ export interface UnitOrdersOptions {
    *  treaty.
    */
   partnerOf: PartnerOf;
-  /** Whether the set has `improvement` pillaged. An add-on's is for its `Pillageable` rules to say. */
+  /**
+   * Whether the set has `improvement` pillaged. An add-on's is for its `Pillageable` rules to say. Not asked where
+   *  `pillageCriteria` is given.
+   */
   pillageable: (improvement: TileImprovement) => boolean;
-  /** Who has to be beaten before a city is taken. By default everybody in it. */
+  /**
+   * Who has to be beaten before a city is taken. By default everybody in it. `attack` is still offered against the
+   *  others, unless the set asks for more of it.
+   */
   defends?: (unit: Unit) => boolean;
   /** Who may pillage, where and what, in place of the usual criteria for it. */
   pillageCriteria?: Criterion[];
   /** Whose land pillaging `tile` damages: by default its holder's, or that of whoever let the unit in. */
   pillagedPartnerOf?: PartnerOf;
-  /** Whether nobody minds `unit` on their land. By default everybody is minded. */
+  /**
+   * Whether nobody minds `unit` on their land, so that others aren't let in because it is. By default everybody is
+   *  minded. `partnerOf` answers for the unit itself.
+   */
   isHarmless?: (unit: Unit) => boolean;
   /** Whether nobody would know whose `unit` was, so that attacking `to` breaks no treaty. */
   unnoticed?: (unit: Unit, to: Tile) => boolean;
@@ -178,8 +186,13 @@ export const unitOrders = (
     strategyNoteRegistry,
   });
 
-  const { allPeaceExpired, allAtPeace, ownerPeaceExpired, peaceWithOwner } =
-      peaceCriteria({ cityRegistry, interactionRegistry, unitRegistry }),
+  const {
+      allPeaceExpired,
+      allAtPeace,
+      atPeace,
+      ownerPeaceExpired,
+      peaceWithOwner,
+    } = peaceCriteria({ cityRegistry, interactionRegistry, unitRegistry }),
     attackCriteria = buildAttackCriteria({ cityRegistry, unitRegistry }),
     captureCityCriteria = buildCaptureCityCriteria({
       cityRegistry,
@@ -481,14 +494,7 @@ export const unitOrders = (
             new Set(
               unitRegistry
                 .getByTile(to)
-                .filter((tileUnit) =>
-                  interactionRegistry
-                    .getByPlayers(unit.player(), tileUnit.player())
-                    .some(
-                      (interaction): interaction is Peace =>
-                        interaction instanceof Peace && interaction.active()
-                    )
-                )
+                .filter((tileUnit) => atPeace(unit.player(), tileUnit.player()))
                 .map((unit) => unit.player())
             )
           );
@@ -496,7 +502,7 @@ export const unitOrders = (
           if (enemies.length > 1) {
             console.warn('Multiple targets for declaring war:');
             console.warn(enemies);
-            console.warn('core-unit/Rules/Unit/action.ts');
+            console.warn('base-unit-orders/unitOrders.ts');
           }
 
           return new SneakAttack(
@@ -505,7 +511,8 @@ export const unitOrders = (
             unit,
             enemies[0],
             ruleRegistry,
-            knownTo(unit)
+            knownTo(unit),
+            game.rng
           ) as UnitAction;
         },
       },

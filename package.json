@@ -25,6 +25,7 @@
     "ts:compile": "tsc --build tsconfig.json"
   },
   "devDependencies": {
+    "@civ-clone/core-world-generator": "^0.1.14",
     "@types/chai": "^4.3.4",
     "@types/mocha": "^10.0.1",
     "@types/node": "^18.15.0",
@@ -58,7 +59,6 @@
     "@civ-clone/core-unit": "^0.1.43",
     "@civ-clone/core-unit-transport": "^0.1.10",
     "@civ-clone/core-world": "^0.1.29",
-    "@civ-clone/library-diplomacy": "^0.1.11",
-    "@civ-clone/library-unit": "^0.1.18"
+    "@civ-clone/library-unit": "^0.1.19"
   }
 }

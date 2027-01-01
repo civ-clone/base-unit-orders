@@ -5,20 +5,23 @@ tile, explore and so on. A set of rules lists the ones it has, in the order it o
 
 ```ts
 import { alsoIf, ordersView, unitOrders } from '@civ-clone/base-unit-orders';
+import Criterion from '@civ-clone/core-rule/Criterion';
 import { actionRules } from '@civ-clone/base-unit-action-rules/lib/actionRules';
 
 const view = ordersView(game),
   { rows } = unitOrders(game, { partnerOf, pillageable }, view);
 
-actionRules(
-  'my-set-unit',
-  [
-    rows.move,
-    alsoIf(rows.attack, new Criterion((unit, to) => mayAttackAgain(unit))),
-    rows.captureCity,
-    rows.fortify,
-  ].map(view.asking),
-  { ruleRegistry: game.rules }
+game.rules.register(
+  ...actionRules(
+    'my-set-unit',
+    [
+      rows.move,
+      alsoIf(rows.attack, new Criterion((unit, to) => mayAttackAgain(unit))),
+      rows.captureCity,
+      rows.fortify,
+    ].map(view.asking),
+    { ruleRegistry: game.rules }
+  )
 );
 ```
 
