@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/base-unit-orders",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The orders a civ-clone unit is given in any of the games (move, attack, take a city, pillage, fortify, board a ship and so on), for each set of rules to list, add to and change.",
   "main": "index.js",
   "files": [
