@@ -25,6 +25,7 @@
     "ts:compile": "tsc --build tsconfig.json"
   },
   "devDependencies": {
+    "@civ-clone/core-pending-effect": "^0.1.2",
     "@civ-clone/core-world-generator": "^0.1.14",
     "@types/chai": "^4.3.4",
     "@types/mocha": "^10.0.1",
