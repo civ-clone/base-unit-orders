@@ -17,7 +17,6 @@ const Types_2 = require("@civ-clone/core-terrain/Types");
 const LandAircraft_1 = require("@civ-clone/base-unit-action-land-aircraft/LandAircraft");
 const MayEnterLand_1 = require("@civ-clone/base-diplomacy/Rules/MayEnterLand");
 const NonCombatant_1 = require("@civ-clone/base-unit-trait-non-combatant/NonCombatant");
-const Declarations_1 = require("@civ-clone/library-diplomacy/Declarations");
 const RoutePlanner_1 = require("@civ-clone/base-unit-action-rules/lib/RoutePlanner");
 const Stowed_1 = require("@civ-clone/base-unit-action-embark/Busy/Stowed");
 const Unload_1 = require("@civ-clone/base-unit-action-unload/Unload");
@@ -59,7 +58,7 @@ const unitOrders = (game, { partnerOf, pillageable, pillagedPartnerOf: givenPill
         ruleRegistry,
         strategyNoteRegistry,
     });
-    const { allPeaceExpired, allAtPeace, ownerPeaceExpired, peaceWithOwner } = (0, peace_1.default)({ cityRegistry, interactionRegistry, unitRegistry }), attackCriteria = (0, attack_1.attackCriteria)({ cityRegistry, unitRegistry }), captureCityCriteria = (0, attack_1.captureCityCriteria)({
+    const { allPeaceExpired, allAtPeace, atPeace, ownerPeaceExpired, peaceWithOwner, } = (0, peace_1.default)({ cityRegistry, interactionRegistry, unitRegistry }), attackCriteria = (0, attack_1.attackCriteria)({ cityRegistry, unitRegistry }), captureCityCriteria = (0, attack_1.captureCityCriteria)({
         cityRegistry,
         ruleRegistry,
         unitRegistry: defends === undefined
@@ -221,16 +220,14 @@ const unitOrders = (game, { partnerOf, pillageable, pillagedPartnerOf: givenPill
                 effect: (unit, to, from = unit.tile()) => {
                     const enemies = Array.from(new Set(unitRegistry
                         .getByTile(to)
-                        .filter((tileUnit) => interactionRegistry
-                        .getByPlayers(unit.player(), tileUnit.player())
-                        .some((interaction) => interaction instanceof Declarations_1.Peace && interaction.active()))
+                        .filter((tileUnit) => atPeace(unit.player(), tileUnit.player()))
                         .map((unit) => unit.player())));
                     if (enemies.length > 1) {
                         console.warn('Multiple targets for declaring war:');
                         console.warn(enemies);
-                        console.warn('core-unit/Rules/Unit/action.ts');
+                        console.warn('base-unit-orders/unitOrders.ts');
                     }
-                    return new Actions_1.SneakAttack(from, to, unit, enemies[0], ruleRegistry, knownTo(unit));
+                    return new Actions_1.SneakAttack(from, to, unit, enemies[0], ruleRegistry, knownTo(unit), game.rng);
                 },
             },
             captureCity: {
