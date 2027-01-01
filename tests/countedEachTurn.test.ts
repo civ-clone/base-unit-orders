@@ -24,6 +24,11 @@ describe('countedEachTurn', (): void => {
     attacks.add(one, game);
     wins.add(one, game);
     expect(counts()).to.eql([2, 0, 1]);
+    // As a save has it.
+    expect(game.strategyNotes.getByKey('a:attacks-1')?.value()).to.eql([
+      game.turn.value(),
+      2,
+    ]);
 
     attacks.forget(one, game);
     attacks.forget(other, game);
