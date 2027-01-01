@@ -1,3 +1,9 @@
+export {
+  CountedEachTurn,
+  CountedGame,
+  countedEachTurn,
+} from './countedEachTurn';
+export { knowWork } from './ownWork';
 export { OrdersView, ordersView } from './ordersView';
 export {
   OrderCriteria,
